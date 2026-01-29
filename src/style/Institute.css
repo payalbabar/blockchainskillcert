@@ -1,0 +1,92 @@
+.institute-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #00c3ff, #0099ff);
+  font-family: Arial, sans-serif;
+}
+
+.institute-box {
+  background: #fff;
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  width: 350px;
+  text-align: center;
+}
+
+.institute-box h1 {
+  margin-bottom: 2rem;
+  color: #1f2937;
+}
+
+.institute-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.institute-box input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.institute-box input:focus {
+  border-color: #00c3ff;
+  box-shadow: 0 0 0 3px rgba(0, 195, 255, 0.2);
+}
+
+.institute-box button {
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #00c3ff;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.institute-box button:hover {
+  background: #0099ff;
+}
+
+.wallet-login {
+  margin: 1.5rem 0;
+}
+
+.wallet-login p {
+  margin-bottom: 0.5rem;
+  color: #6b7280;
+}
+
+.wallet-login button {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #00c3ff;
+  background: transparent;
+  color: #00c3ff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wallet-login button:hover {
+  background: #00c3ff;
+  color: #fff;
+}
+
+.toggle-text {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.toggle-text span {
+  color: #00c3ff;
+  cursor: pointer;
+  font-weight: 600;
+}
+

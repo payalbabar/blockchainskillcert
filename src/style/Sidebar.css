@@ -1,0 +1,682 @@
+/* Sidebar 
+.sidebar-panel {
+  width: 300px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: linear-gradient(180deg,#2f63b3 0%, #2657b6 100%);
+  color: #fff;
+  padding: 18px;
+  box-sizing: border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.logo { display:flex; align-items:center; gap:12px; }
+.logo-img { background:#fff; color:#2657b6; font-weight:700; padding:6px 10px; border-radius:8px; }
+
+.profile-area { display:flex; align-items:center; margin-top:18px; padding:10px 6px; background: #fff1; border-radius:12px; }
+.profile-meta { color:#fff; margin-left:0; }
+.profile-name { font-weight:700; }
+.profile-role { font-size:0.85rem; color:#dbe9ff; }
+
+.learning-badge { background:#fff2; color:#fff; padding:8px 12px; margin-top:14px; width:120px; border-radius:12px; font-weight:700; }
+
+.nav-list ul { list-style:none; padding:0; margin:18px 0 0 0; }
+.nav-list li { margin:12px 0; }
+.nav-link { color:#e6f3ff; text-decoration:none; display:block; padding:10px 12px; border-radius:8px; }
+.nav-link.active, .nav-link:hover { background: rgba(255,255,255,0.12); color:#fff; }
+
+.sidebar-cta { padding:12px; }
+.upgrade-box { background: rgba(255,255,255,0.12); padding:12px; border-radius:12px; text-align:center; }
+.upgrade-btn { background:#fff; color:#2657b6; border:none; padding:8px 12px; border-radius:8px; margin-top:8px; font-weight:700; }
+
+@media (max-width: 900px) {
+  .sidebar-panel { display:none; } */
+
+  /* ===========================================
+   CSS Variables for Theme (Easy Customization)
+   =========================================== */
+   /* SideBar.css */
+
+/* 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+
+.sidebar-panel {
+  background-color: #2563eb; 
+  color: #ffffff; 
+  transition: width 0.3s ease-in-out; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 999;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1); 
+}
+
+.sidebar-panel.open {
+  width: 250px; 
+}
+
+.sidebar-panel.closed {
+  width: 60px; 
+
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  display: none; 
+  cursor: pointer; 
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.show {
+  display: block;
+  opacity: 1;
+}
+
+
+.toggle-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 1000;
+  padding: 5px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.sidebar-panel.closed .toggle-btn {
+  right: 5px; 
+}
+
+
+.logo {
+  padding: 20px 15px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+  flex-shrink: 0; }
+
+
+.logo-img {
+  background-color: #ffffff;
+  color: #2563eb;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0 auto 5px; 
+  transition: transform 0.2s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.05);
+}
+
+.logo-text {
+  font-size: 12px;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+  font-weight: 500;
+}
+
+.sidebar-panel.closed .logo-text {
+  opacity: 0;
+}
+
+
+.profile-area {
+  padding: 0 15px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 1;
+  transition: opacity 0.3s ease, max-height 0.3s ease, padding 0.3s ease;
+  max-height: 100px; 
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sidebar-panel.closed .profile-area {
+  opacity: 0;
+  max-height: 0;
+  padding: 0 15px 0;
+}
+
+.profile-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.profile-avatar:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.profile-name {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.profile-role {
+  font-size: 12px;
+  opacity: 0.8;
+  margin: 2px 0 0 0;
+}
+
+
+.learning-badge {
+  padding: 10px 15px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  opacity: 1;
+  transition: opacity 0.3s ease, max-height 0.3s ease, padding 0.3s ease;
+  max-height: 50px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sidebar-panel.closed .learning-badge {
+  opacity: 0;
+  max-height: 0;
+  padding: 0 15px;
+}
+
+
+.nav-list {
+  padding: 10px 0;
+  flex: 1; 
+  overflow-y: auto; 
+  flex-shrink: 0; 
+}
+
+.nav-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-list li {
+  margin-bottom: 5px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  margin: 0 5px;
+  transition: background-color 0.2s ease, padding-left 0.3s ease;
+  background-color: transparent;
+  white-space: nowrap;
+  position: relative; 
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding-left: 18px; 
+
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2); 
+}
+
+.nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+
+.nav-icon {
+  margin-right: 10px;
+  min-width: 20px;
+  font-size: 18px; 
+  transition: margin-right 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-panel.open .nav-icon {
+  margin-right: 10px;
+}
+
+.sidebar-panel.closed .nav-icon {
+  margin-right: 0;
+}
+
+.nav-text {
+  opacity: 1;
+  transition: opacity 0.3s ease, width 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar-panel.closed .nav-text {
+  opacity: 0;
+  width: 0;
+}
+
+/
+.sidebar-cta {
+  padding: 20px 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 1;
+  transition: opacity 0.3s ease, max-height 0.3s ease, padding 0.3s ease;
+  max-height: 200px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sidebar-panel.closed .sidebar-cta {
+  opacity: 0;
+  max-height: 0;
+  padding: 0 15px;
+}
+
+.upgrade-box {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  backdrop-filter: blur(10px); 
+}
+
+.upgrade-text {
+  color: #ffffff;
+  font-size: 14px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.upgrade-btn {
+  background-color: #ffffff;
+  color: #2563eb;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-size: 13px;
+  width: 100%; 
+}
+
+.upgrade-btn:hover {
+  background-color: #f0f9ff; 
+  transform: translateY(-1px);
+}
+
+.upgrade-btn:active {
+  transform: translateY(0);
+}
+
+
+@media (max-width: 768px) {
+  .sidebar-panel {
+    width: 0; 
+    transition: width 0.3s ease-in-out;
+  }
+
+  .sidebar-panel.open {
+    width: 280px; 
+  }
+
+  .sidebar-panel.closed {
+    width: 0; 
+  }
+
+  .toggle-btn {
+    right: 15px; 
+    top: 15px;
+  }
+
+  .logo {
+    padding: 15px;
+  }
+
+  .nav-link {
+    padding: 14px 15px; 
+    margin: 0 3px;
+  }
+
+  .nav-icon {
+    font-size: 20px; 
+  }
+
+ 
+  .sidebar-overlay {
+    display: none; 
+  }
+
+  .sidebar-panel.open + .sidebar-overlay {
+    display: block; 
+  }
+}
+
+
+@media (prefers-color-scheme: dark) {
+  .sidebar-panel {
+    background-color: #1e40af; 
+  }
+
+  .learning-badge {
+    background-color: #1e3a8a;
+  }
+}
+
+
+.nav-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nav-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.nav-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+.nav-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+
+.nav-link:focus,
+.toggle-btn:focus,
+.upgrade-btn:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+} */
+
+/* Overlay */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 40;
+}
+
+.sidebar-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Sidebar Panel */
+.sidebar-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #ffffff, #eff6ff);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+  transition: width 0.3s ease;
+  z-index: 50;
+}
+
+.sidebar-panel.open {
+  width: 288px;
+}
+
+.sidebar-panel.closed {
+  width: 80px;
+}
+
+/* Toggle Button */
+.toggle-btn {
+  position: absolute;
+  right: -12px;
+  top: 32px;
+  width: 28px;
+  height: 28px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+/* Header */
+.sidebar-header {
+  padding: 24px;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  flex-shrink: 0;
+}
+
+.logo-text {
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.brand-info {
+  overflow: hidden;
+}
+
+.brand-title {
+  font-size: 24px;
+  font-weight: bold;
+  background: linear-gradient(to right, #2563eb, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: #2563eb;
+  font-weight: 500;
+  margin: 2px 0 0 0;
+}
+
+/* Navigation */
+.nav-list {
+  padding: 24px 12px;
+}
+
+.nav-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-list li {
+  width: 100%;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #374151;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.nav-link.active {
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.nav-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.nav-text {
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+/* Upgrade CTA */
+.sidebar-cta {
+  position: absolute;
+  bottom: 24px;
+  left: 12px;
+  right: 12px;
+}
+
+.upgrade-box {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.upgrade-content {
+  margin-bottom: 12px;
+}
+
+.upgrade-title {
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0 0 4px 0;
+}
+
+.upgrade-description {
+  color: #dbeafe;
+  font-size: 14px;
+  margin: 0;
+}
+
+.upgrade-btn {
+  width: 100%;
+  background: white;
+  color: #2563eb;
+  font-weight: bold;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+}
+
+.upgrade-btn:hover {
+  background: #eff6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sidebar-overlay {
+    display: block;
+  }
+}

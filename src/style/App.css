@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f3f6fa;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.dashboard {
+  flex-grow: 1;
+  padding: 0;
+  background-color: #f3f6fa;
+  min-height: 100vh;
+}
+
+.dashboard-content {
+  margin: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}

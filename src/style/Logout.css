@@ -1,0 +1,90 @@
+/*
+.logout-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f3f6fa;
+  font-family: "Segoe UI", sans-serif;
+  margin-left: 160px;
+}
+
+.logout-box {
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logout-icon {
+  color: #dc3545;
+  margin-bottom: 20px;
+}
+
+.logout-button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.logout-button:hover {
+  background: linear-gradient(135deg, #dc3545, #a71d2a);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(220, 53, 69, 0.4);
+} */
+ /* Logout.css */
+
+ .logout-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #00c3ff, #0099ff);
+  font-family: Arial, sans-serif;
+}
+
+.logout-box {
+  background: #fff;
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  width: 350px;
+  text-align: center;
+}
+
+.logout-icon {
+  color: #00c3ff;
+  margin-bottom: 1.5rem;
+}
+
+.logout-box h1,
+.logout-box h2 {
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+.logout-button {
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #00c3ff;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+  background: #0099ff;
+}
